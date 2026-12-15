@@ -1,0 +1,54 @@
+{
+    "nodes": {
+        "accumulate": {
+            "properties": {
+                "extended search": false,
+                "filter mode": "nearest",
+                "firefly filter enable": false
+            }
+        },
+        "gbuffer": {
+            "$+$outputs": [
+                "gbuffer->oidn.gbuffer",
+                "gbuffer->taa.gbuffer"
+            ]
+        },
+        "oidn": {
+            "enabled": true,
+            "outputs": [
+                "out->taa.src"
+            ],
+            "properties": {
+                "quality": "fast"
+            },
+            "type": "OIDN"
+        },
+        "render": {
+            "properties": {
+                "output": {
+                    "demodulate albedo": false
+                }
+            }
+        },
+        "taa": {
+            "enabled": true,
+            "outputs": [
+                "out->exposure.src"
+            ],
+            "properties": {
+                "alpha": 0.8,
+                "clamping": "min-max",
+                "enable motion vectors": true,
+                "filter": "catmull rom",
+                "modulate albedo": false,
+                "mv sampling": "center"
+            },
+            "type": "SVGF TAA"
+        },
+        "tonemap": {
+            "outputs": [
+                "out->composite.input_0"
+            ]
+        }
+    }
+}

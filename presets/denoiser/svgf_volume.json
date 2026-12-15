@@ -1,8 +1,10 @@
 {
     "include": [
+        "denoisers/accumulate.json",
         "denoisers/svgf.json",
         "parts/volume.json",
         "renderers/mcpg_volume.json",
+        "denoisers/volume_accumulate.json",
         "denoisers/svgf_volume.json"
     ]
 }

@@ -31,6 +31,8 @@ meson compile -C build
 ```
 
 The plugin shares merian's build configuration, so pass `--buildtype` to merian, not to the plugin.
+For `--denoiser oidn`, configure merian with `-Doidn=enabled` (downloads the weights of Open Image
+Denoise) and add [denox](https://github.com/kistenklaus/denox) to `PATH`.
 For `--denoiser dlss`, configure merian with `-Ddlss=enabled` (downloads the NVIDIA NGX SDK).
 
 ## Run
@@ -48,7 +50,7 @@ Everything after the graph that is not an option below is the Quake command line
 ### Options
 
 - `--renderer <pt|pt_mcpg|pt_ssmm|restir_di|restir_pt>`: the renderer (default `pt_mcpg`).
-- `--denoiser <svgf|dlss|svgf_volume|dlss_volume>`: the denoiser (default `svgf`); the `_volume`
+- `--denoiser <svgf|oidn|dlss|svgf_volume|oidn_volume|dlss_volume>`: the denoiser (default `svgf`); the `_volume`
   variants also trace the fog.
 - `--max-path-length <n>`, `--spp <n>`: path-traced renderers.
 - `--quality <ultra_fast|fast|default|quality|ultra_quality>`, for the `dlss` denoisers (which

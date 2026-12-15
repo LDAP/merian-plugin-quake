@@ -1,0 +1,7 @@
+{
+    "include": [
+        "denoisers/accumulate.json",
+        "denoisers/oidn.json",
+        "denoisers/oidn_surface.json"
+    ]
+}

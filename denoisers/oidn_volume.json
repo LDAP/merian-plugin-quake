@@ -1,0 +1,31 @@
+{
+    "nodes": {
+        "accumulate": {
+            "$+$outputs": [
+                "out->add.input_0"
+            ]
+        },
+        "add": {
+            "enabled": true,
+            "outputs": [
+                "out->oidn.src"
+            ],
+            "properties": {
+                "initial value": "",
+                "number inputs": 2,
+                "reduction": "accumulator + current_value"
+            },
+            "type": "Reduce"
+        },
+        "volume_accumulate": {
+            "$+$outputs": [
+                "out->add.input_1"
+            ],
+            "properties": {
+                "extended search": false,
+                "filter mode": "nearest",
+                "firefly filter enable": false
+            }
+        }
+    }
+}
