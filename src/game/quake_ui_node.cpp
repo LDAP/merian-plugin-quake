@@ -136,6 +136,7 @@ QuakeUiNode::process(const merian::NodeIO& io,
     const std::shared_ptr<merian::Scene>& scene = io[con_scene];
 
     const merian::ImageViewHandle out_view = merian::ImageView::create(out_image);
+    cmd->keep_until_pool_reset(out_view);
     const vk::RenderingAttachmentInfo color_attachment{
         *out_view,
         vk::ImageLayout::eGeneral,
